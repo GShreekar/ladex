@@ -12,6 +12,11 @@ ignore = [
     "RUSTSEC-2026-0370", # zvariant, via zbus 5
     "RUSTSEC-2026-0371", # zbus_names, via zbus 5
     "RUSTSEC-2026-0372", # zvariant_derive, via zbus 5
+    # Only the AVX-512 backend is affected, and curve25519-dalek 4.x selects it only when built on nightly; every LADEX build is on stable.
+    # Upgrading means curve25519-dalek 5, which spake2 has only in a pre-release. Drop this when spake2 0.5 is released.
+    "RUSTSEC-2026-0620", # curve25519-dalek 4.1.3, via ed25519-dalek and spake2
+    # Unmaintained, no security issue. ladex-core and ladex-cli use it directly; drop this once they move to jiff or time.
+    "RUSTSEC-2026-0543", # chrono
 ]
 
 [licenses]
